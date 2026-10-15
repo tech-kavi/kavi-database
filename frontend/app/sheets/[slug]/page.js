@@ -495,7 +495,7 @@ export default function UploadFileDetailsPage({params}) {
  
   const { slug } = use(params);
 
-  const selectedFile = slug;
+  const selectedFile = decodeURIComponent(slug);
     
 
   const [showFilters, setShowFilters] = useState(false);
