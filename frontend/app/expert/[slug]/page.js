@@ -295,6 +295,116 @@ export default function ExpertPage() {
   {/* Experiences Table */}
   <ExperiencesTable expert={expert} handleEdit={handleEdit} />
 
+    {/* Expert Notes */}
+  <div className="bg-white p-6 rounded-xl shadow-md">
+    <div className="flex justify-between items-center border-b pb-2 mb-3">
+      <h2 className="text-xl font-semibold text-gray-800">Expert Notes</h2>
+      {!isEditingNotes ? (
+        <button
+          className="text-sm text-indigo-600 hover:text-indigo-800"
+          onClick={() => {
+            setNotesValue(expert.notes || '');
+            setIsEditingNotes(true);
+          }}
+        >
+          ✏️ Edit
+        </button>
+      ) : null}
+    </div>
+
+    {!isEditingNotes ? (
+      <p className="text-gray-600 whitespace-pre-line">{expert.notes || '-'}</p>
+    ) : (
+      <div className="space-y-3">
+        <textarea
+          className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none"
+          rows={4}
+          value={notesValue}
+          onChange={(e) => setNotesValue(e.target.value)}
+        />
+        <div className="flex justify-end gap-3">
+          <button
+            className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+            onClick={() => setIsEditingNotes(false)}
+            disabled={isSaving}
+          >
+            Cancel
+          </button>
+          <button
+            className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 flex items-center gap-2"
+            onClick={async () => {
+              setIsSaving(true);
+              await handleExpertSave({ notes: notesValue });
+              setIsSaving(false);
+              setIsEditingNotes(false);
+            }}
+            disabled={isSaving}
+          >
+            {isSaving && (
+              <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            )}
+            Save
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+
+  {/* Expert Screening */}
+  <div className="bg-white p-6 rounded-xl shadow-md">
+    <div className="flex justify-between items-center border-b pb-2 mb-3">
+      <h2 className="text-xl font-semibold text-gray-800">Expert Screening</h2>
+      {!isEditingScreening ? (
+        <button
+          className="text-sm text-indigo-600 hover:text-indigo-800 min-h-[48px]"
+          onClick={() => {
+            setScreeningValue(expert.screening || '');
+            setIsEditingScreening(true);
+          }}
+        >
+          ✏️ Edit
+        </button>
+      ) : null}
+    </div>
+
+    {!isEditingScreening ? (
+      <p className="text-gray-600 whitespace-pre-line">{expert.screening || '-'}</p>
+    ) : (
+      <div className="space-y-3">
+        <textarea
+          className="w-full border rounded-lg p-3 focus:ring-2 focus:ring-indigo-500 outline-none"
+          rows={15}
+          value={screeningValue}
+          onChange={(e) => setScreeningValue(e.target.value)}
+        />
+        <div className="flex justify-end gap-3">
+          <button
+            className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+            onClick={() => setIsEditingScreening(false)}
+            disabled={isSaving}
+          >
+            Cancel
+          </button>
+          <button
+            className="px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700 flex items-center gap-2"
+            onClick={async () => {
+              setIsSaving(true);
+              await handleExpertSave({ screening: screeningValue });
+              setIsSaving(false);
+              setIsEditingScreening(false);
+            }}
+            disabled={isSaving}
+          >
+            {isSaving && (
+              <span className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            )}
+            Save
+          </button>
+        </div>
+      </div>
+    )}
+  </div>
+
   {/* Summary */}
   <div className="bg-white p-6 rounded-xl shadow-md">
     <h2 className="text-xl font-semibold text-gray-800 border-b pb-2 mb-4">Summary</h2>
